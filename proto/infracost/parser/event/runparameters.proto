@@ -85,6 +85,9 @@ message CommentSettings {
   bool hide_dashboard_links = 3;
   // Link for the PR check when dashboard links are hidden. Empty means no link.
   string pr_check_url = 4;
+  // When hide_dashboard_links is on, keep the one link that unblocks a blocking
+  // guardrail from the PR page. Has no effect when hide_dashboard_links is off.
+  bool keep_guardrail_link = 5;
 }
 
 message BaseScope {

@@ -298,6 +298,14 @@ export declare type CommentSettings = Message<"infracost.parser.event.CommentSet
    * @generated from field: string pr_check_url = 4;
    */
   prCheckUrl: string;
+
+  /**
+   * When hide_dashboard_links is on, keep the one link that unblocks a blocking
+   * guardrail from the PR page. Has no effect when hide_dashboard_links is off.
+   *
+   * @generated from field: bool keep_guardrail_link = 5;
+   */
+  keepGuardrailLink: boolean;
 };
 
 /**
