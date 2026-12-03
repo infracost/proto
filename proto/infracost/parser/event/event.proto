@@ -151,6 +151,8 @@ message FeatureFlags {
   // enable_ai_plugin gates the ai provider plugin during rollout. The plugin
   // also needs JobBehavior.scan_app_code: it runs only when both are true.
   bool enable_ai_plugin = 14;
+  // enable_bicep_plugin gates the bicep parser plugin during rollout.
+  bool enable_bicep_plugin = 15;
 }
 
 // What gets executed

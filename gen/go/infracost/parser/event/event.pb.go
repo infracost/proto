@@ -993,8 +993,10 @@ type FeatureFlags struct {
 	// enable_ai_plugin gates the ai provider plugin during rollout. The plugin
 	// also needs JobBehavior.scan_app_code: it runs only when both are true.
 	EnableAiPlugin bool `protobuf:"varint,14,opt,name=enable_ai_plugin,json=enableAiPlugin,proto3" json:"enable_ai_plugin,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// enable_bicep_plugin gates the bicep parser plugin during rollout.
+	EnableBicepPlugin bool `protobuf:"varint,15,opt,name=enable_bicep_plugin,json=enableBicepPlugin,proto3" json:"enable_bicep_plugin,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *FeatureFlags) Reset() {
@@ -1107,6 +1109,13 @@ func (x *FeatureFlags) GetEnableAppcodePlugin() bool {
 func (x *FeatureFlags) GetEnableAiPlugin() bool {
 	if x != nil {
 		return x.EnableAiPlugin
+	}
+	return false
+}
+
+func (x *FeatureFlags) GetEnableBicepPlugin() bool {
+	if x != nil {
+		return x.EnableBicepPlugin
 	}
 	return false
 }
@@ -1742,7 +1751,7 @@ const file_infracost_parser_event_event_proto_rawDesc = "" +
 	"\n" +
 	"AzureRepos\x12A\n" +
 	"\faccess_token\x18\x01 \x01(\v2\x1e.infracost.parser.event.SecretR\vaccessToken\x12\x19\n" +
-	"\bbase_url\x18\x02 \x01(\tR\abaseUrl\"\xed\x05\n" +
+	"\bbase_url\x18\x02 \x01(\tR\abaseUrl\"\x9d\x06\n" +
 	"\fFeatureFlags\x12.\n" +
 	"\x13enable_cisco_stacks\x18\x03 \x01(\bR\x11enableCiscoStacks\x12A\n" +
 	"\x1denable_client_side_guardrails\x18\x04 \x01(\bR\x1aenableClientSideGuardrails\x12=\n" +
@@ -1756,7 +1765,8 @@ const file_infracost_parser_event_event_proto_rawDesc = "" +
 	"\x11enable_arm_plugin\x18\v \x01(\bR\x0fenableArmPlugin\x12:\n" +
 	"\x19enable_inline_annotations\x18\f \x01(\bR\x17enableInlineAnnotations\x122\n" +
 	"\x15enable_appcode_plugin\x18\r \x01(\bR\x13enableAppcodePlugin\x12(\n" +
-	"\x10enable_ai_plugin\x18\x0e \x01(\bR\x0eenableAiPluginJ\x04\b\x01\x10\x02J\x04\b\x02\x10\x03R\x16enable_cloud_formationR\x1aenable_cloud_formation_cdk\"\xb9\x03\n" +
+	"\x10enable_ai_plugin\x18\x0e \x01(\bR\x0eenableAiPlugin\x12.\n" +
+	"\x13enable_bicep_plugin\x18\x0f \x01(\bR\x11enableBicepPluginJ\x04\b\x01\x10\x02J\x04\b\x02\x10\x03R\x16enable_cloud_formationR\x1aenable_cloud_formation_cdk\"\xb9\x03\n" +
 	"\vJobBehavior\x12\x1d\n" +
 	"\n" +
 	"no_comment\x18\x01 \x01(\bR\tnoComment\x12*\n" +
