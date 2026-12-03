@@ -581,6 +581,13 @@ export declare type FeatureFlags = Message<"infracost.parser.event.FeatureFlags"
    * @generated from field: bool enable_ai_plugin = 14;
    */
   enableAiPlugin: boolean;
+
+  /**
+   * enable_bicep_plugin gates the bicep parser plugin during rollout.
+   *
+   * @generated from field: bool enable_bicep_plugin = 15;
+   */
+  enableBicepPlugin: boolean;
 };
 
 /**
