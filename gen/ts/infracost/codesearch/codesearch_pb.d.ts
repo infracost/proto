@@ -131,6 +131,11 @@ export enum IndexData_VCSType {
    * @generated from enum value: AZURE_DEVOPS = 3;
    */
   AZURE_DEVOPS = 3,
+
+  /**
+   * @generated from enum value: BITBUCKET_CLOUD = 4;
+   */
+  BITBUCKET_CLOUD = 4,
 }
 
 /**

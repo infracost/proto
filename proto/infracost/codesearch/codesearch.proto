@@ -31,6 +31,7 @@ message IndexData {
     GITLAB = 2;
     // azure devops
     AZURE_DEVOPS = 3;
+    BITBUCKET_CLOUD = 4;
   }
 
   VCSType vcs_type = 8;

@@ -68,6 +68,7 @@ message VCS {
     GITLAB = 1;
     GITHUB = 2;
     AZURE_REPOS = 3;
+    BITBUCKET_CLOUD = 4;
   }
 
   Type type = 1;
@@ -80,6 +81,7 @@ message VCS {
   // A non-empty list replaces legacy static credential delivery.
   // An omitted or empty list retains legacy delivery.
   repeated GitCredential git_credentials = 8;
+  BitbucketCloud bitbucket_cloud = 9;
 }
 
 // GitCredential authenticates Git HTTPS requests. Records are ordered by the sender.
@@ -130,6 +132,13 @@ message GitHubApplication {
 message AzureRepos {
   Secret access_token = 1;
   string base_url = 2;
+}
+
+message BitbucketCloud {
+  Secret access_token = 1;
+  string api_base_url = 2;
+  // False until the dashboard confirms this organization can use PR governance.
+  bool governance_enabled = 3;
 }
 
 message FeatureFlags {

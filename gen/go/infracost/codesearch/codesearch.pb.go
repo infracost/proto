@@ -33,7 +33,8 @@ const (
 	// gitlab
 	IndexData_GITLAB IndexData_VCSType = 2
 	// azure devops
-	IndexData_AZURE_DEVOPS IndexData_VCSType = 3
+	IndexData_AZURE_DEVOPS    IndexData_VCSType = 3
+	IndexData_BITBUCKET_CLOUD IndexData_VCSType = 4
 )
 
 // Enum value maps for IndexData_VCSType.
@@ -43,12 +44,14 @@ var (
 		1: "GITHUB",
 		2: "GITLAB",
 		3: "AZURE_DEVOPS",
+		4: "BITBUCKET_CLOUD",
 	}
 	IndexData_VCSType_value = map[string]int32{
-		"UNKNOWN_VCS":  0,
-		"GITHUB":       1,
-		"GITLAB":       2,
-		"AZURE_DEVOPS": 3,
+		"UNKNOWN_VCS":     0,
+		"GITHUB":          1,
+		"GITLAB":          2,
+		"AZURE_DEVOPS":    3,
+		"BITBUCKET_CLOUD": 4,
 	}
 )
 
@@ -510,7 +513,7 @@ var File_infracost_codesearch_codesearch_proto protoreflect.FileDescriptor
 
 const file_infracost_codesearch_codesearch_proto_rawDesc = "" +
 	"\n" +
-	"%infracost/codesearch/codesearch.proto\x12\x14infracost.codesearch\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x19infracost/tree/tree.proto\"\xb2\x04\n" +
+	"%infracost/codesearch/codesearch.proto\x12\x14infracost.codesearch\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x19infracost/tree/tree.proto\"\xc7\x04\n" +
 	"\tIndexData\x12\x15\n" +
 	"\x06org_id\x18\x01 \x01(\tR\x05orgId\x12\x19\n" +
 	"\brepo_url\x18\x02 \x01(\tR\arepoUrl\x12\x10\n" +
@@ -526,14 +529,15 @@ const file_infracost_codesearch_codesearch_proto_rawDesc = "" +
 	"commit_sha\x18\t \x01(\tR\tcommitSha\x12E\n" +
 	"\x10commit_timestamp\x18\n" +
 	" \x01(\v2\x1a.google.protobuf.TimestampR\x0fcommitTimestamp\x12(\n" +
-	"\x10repo_external_id\x18\v \x01(\tR\x0erepoExternalId\"D\n" +
+	"\x10repo_external_id\x18\v \x01(\tR\x0erepoExternalId\"Y\n" +
 	"\aVCSType\x12\x0f\n" +
 	"\vUNKNOWN_VCS\x10\x00\x12\n" +
 	"\n" +
 	"\x06GITHUB\x10\x01\x12\n" +
 	"\n" +
 	"\x06GITLAB\x10\x02\x12\x10\n" +
-	"\fAZURE_DEVOPS\x10\x03\"\xa7\x02\n" +
+	"\fAZURE_DEVOPS\x10\x03\x12\x13\n" +
+	"\x0fBITBUCKET_CLOUD\x10\x04\"\xa7\x02\n" +
 	"\x0eIndexedProject\x12@\n" +
 	"\n" +
 	"attributes\x18\x01 \x01(\v2 .infracost.codesearch.AttributesR\n" +
