@@ -158,10 +158,11 @@ func (Environment_Type) EnumDescriptor() ([]byte, []int) {
 type VCS_Type int32
 
 const (
-	VCS_UNSPECIFIED VCS_Type = 0
-	VCS_GITLAB      VCS_Type = 1
-	VCS_GITHUB      VCS_Type = 2
-	VCS_AZURE_REPOS VCS_Type = 3
+	VCS_UNSPECIFIED     VCS_Type = 0
+	VCS_GITLAB          VCS_Type = 1
+	VCS_GITHUB          VCS_Type = 2
+	VCS_AZURE_REPOS     VCS_Type = 3
+	VCS_BITBUCKET_CLOUD VCS_Type = 4
 )
 
 // Enum value maps for VCS_Type.
@@ -171,12 +172,14 @@ var (
 		1: "GITLAB",
 		2: "GITHUB",
 		3: "AZURE_REPOS",
+		4: "BITBUCKET_CLOUD",
 	}
 	VCS_Type_value = map[string]int32{
-		"UNSPECIFIED": 0,
-		"GITLAB":      1,
-		"GITHUB":      2,
-		"AZURE_REPOS": 3,
+		"UNSPECIFIED":     0,
+		"GITLAB":          1,
+		"GITHUB":          2,
+		"AZURE_REPOS":     3,
+		"BITBUCKET_CLOUD": 4,
 	}
 )
 
@@ -483,6 +486,7 @@ type VCS struct {
 	// A non-empty list replaces legacy static credential delivery.
 	// An omitted or empty list retains legacy delivery.
 	GitCredentials []*GitCredential `protobuf:"bytes,8,rep,name=git_credentials,json=gitCredentials,proto3" json:"git_credentials,omitempty"`
+	BitbucketCloud *BitbucketCloud  `protobuf:"bytes,9,opt,name=bitbucket_cloud,json=bitbucketCloud,proto3" json:"bitbucket_cloud,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -569,6 +573,13 @@ func (x *VCS) GetCloneBaseDir() string {
 func (x *VCS) GetGitCredentials() []*GitCredential {
 	if x != nil {
 		return x.GitCredentials
+	}
+	return nil
+}
+
+func (x *VCS) GetBitbucketCloud() *BitbucketCloud {
+	if x != nil {
+		return x.BitbucketCloud
 	}
 	return nil
 }
@@ -975,6 +986,67 @@ func (x *AzureRepos) GetBaseUrl() string {
 	return ""
 }
 
+type BitbucketCloud struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	AccessToken *Secret                `protobuf:"bytes,1,opt,name=access_token,json=accessToken,proto3" json:"access_token,omitempty"`
+	ApiBaseUrl  string                 `protobuf:"bytes,2,opt,name=api_base_url,json=apiBaseUrl,proto3" json:"api_base_url,omitempty"`
+	// False until the dashboard confirms this organization can use PR governance.
+	GovernanceEnabled bool `protobuf:"varint,3,opt,name=governance_enabled,json=governanceEnabled,proto3" json:"governance_enabled,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *BitbucketCloud) Reset() {
+	*x = BitbucketCloud{}
+	mi := &file_infracost_parser_event_event_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BitbucketCloud) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BitbucketCloud) ProtoMessage() {}
+
+func (x *BitbucketCloud) ProtoReflect() protoreflect.Message {
+	mi := &file_infracost_parser_event_event_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BitbucketCloud.ProtoReflect.Descriptor instead.
+func (*BitbucketCloud) Descriptor() ([]byte, []int) {
+	return file_infracost_parser_event_event_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *BitbucketCloud) GetAccessToken() *Secret {
+	if x != nil {
+		return x.AccessToken
+	}
+	return nil
+}
+
+func (x *BitbucketCloud) GetApiBaseUrl() string {
+	if x != nil {
+		return x.ApiBaseUrl
+	}
+	return ""
+}
+
+func (x *BitbucketCloud) GetGovernanceEnabled() bool {
+	if x != nil {
+		return x.GovernanceEnabled
+	}
+	return false
+}
+
 type FeatureFlags struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	EnableCiscoStacks          bool                   `protobuf:"varint,3,opt,name=enable_cisco_stacks,json=enableCiscoStacks,proto3" json:"enable_cisco_stacks,omitempty"`
@@ -1001,7 +1073,7 @@ type FeatureFlags struct {
 
 func (x *FeatureFlags) Reset() {
 	*x = FeatureFlags{}
-	mi := &file_infracost_parser_event_event_proto_msgTypes[11]
+	mi := &file_infracost_parser_event_event_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1013,7 +1085,7 @@ func (x *FeatureFlags) String() string {
 func (*FeatureFlags) ProtoMessage() {}
 
 func (x *FeatureFlags) ProtoReflect() protoreflect.Message {
-	mi := &file_infracost_parser_event_event_proto_msgTypes[11]
+	mi := &file_infracost_parser_event_event_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1026,7 +1098,7 @@ func (x *FeatureFlags) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FeatureFlags.ProtoReflect.Descriptor instead.
 func (*FeatureFlags) Descriptor() ([]byte, []int) {
-	return file_infracost_parser_event_event_proto_rawDescGZIP(), []int{11}
+	return file_infracost_parser_event_event_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *FeatureFlags) GetEnableCiscoStacks() bool {
@@ -1144,7 +1216,7 @@ type JobBehavior struct {
 
 func (x *JobBehavior) Reset() {
 	*x = JobBehavior{}
-	mi := &file_infracost_parser_event_event_proto_msgTypes[12]
+	mi := &file_infracost_parser_event_event_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1156,7 +1228,7 @@ func (x *JobBehavior) String() string {
 func (*JobBehavior) ProtoMessage() {}
 
 func (x *JobBehavior) ProtoReflect() protoreflect.Message {
-	mi := &file_infracost_parser_event_event_proto_msgTypes[12]
+	mi := &file_infracost_parser_event_event_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1169,7 +1241,7 @@ func (x *JobBehavior) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JobBehavior.ProtoReflect.Descriptor instead.
 func (*JobBehavior) Descriptor() ([]byte, []int) {
-	return file_infracost_parser_event_event_proto_rawDescGZIP(), []int{12}
+	return file_infracost_parser_event_event_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *JobBehavior) GetNoComment() bool {
@@ -1267,7 +1339,7 @@ type JobConfiguration struct {
 
 func (x *JobConfiguration) Reset() {
 	*x = JobConfiguration{}
-	mi := &file_infracost_parser_event_event_proto_msgTypes[13]
+	mi := &file_infracost_parser_event_event_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1279,7 +1351,7 @@ func (x *JobConfiguration) String() string {
 func (*JobConfiguration) ProtoMessage() {}
 
 func (x *JobConfiguration) ProtoReflect() protoreflect.Message {
-	mi := &file_infracost_parser_event_event_proto_msgTypes[13]
+	mi := &file_infracost_parser_event_event_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1292,7 +1364,7 @@ func (x *JobConfiguration) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JobConfiguration.ProtoReflect.Descriptor instead.
 func (*JobConfiguration) Descriptor() ([]byte, []int) {
-	return file_infracost_parser_event_event_proto_rawDescGZIP(), []int{13}
+	return file_infracost_parser_event_event_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *JobConfiguration) GetLogLevel() string {
@@ -1426,7 +1498,7 @@ type InfracostServices struct {
 
 func (x *InfracostServices) Reset() {
 	*x = InfracostServices{}
-	mi := &file_infracost_parser_event_event_proto_msgTypes[14]
+	mi := &file_infracost_parser_event_event_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1438,7 +1510,7 @@ func (x *InfracostServices) String() string {
 func (*InfracostServices) ProtoMessage() {}
 
 func (x *InfracostServices) ProtoReflect() protoreflect.Message {
-	mi := &file_infracost_parser_event_event_proto_msgTypes[14]
+	mi := &file_infracost_parser_event_event_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1451,7 +1523,7 @@ func (x *InfracostServices) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InfracostServices.ProtoReflect.Descriptor instead.
 func (*InfracostServices) Descriptor() ([]byte, []int) {
-	return file_infracost_parser_event_event_proto_rawDescGZIP(), []int{14}
+	return file_infracost_parser_event_event_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *InfracostServices) GetAuthToken() *Secret {
@@ -1537,7 +1609,7 @@ type Telemetry struct {
 
 func (x *Telemetry) Reset() {
 	*x = Telemetry{}
-	mi := &file_infracost_parser_event_event_proto_msgTypes[15]
+	mi := &file_infracost_parser_event_event_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1549,7 +1621,7 @@ func (x *Telemetry) String() string {
 func (*Telemetry) ProtoMessage() {}
 
 func (x *Telemetry) ProtoReflect() protoreflect.Message {
-	mi := &file_infracost_parser_event_event_proto_msgTypes[15]
+	mi := &file_infracost_parser_event_event_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1562,7 +1634,7 @@ func (x *Telemetry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Telemetry.ProtoReflect.Descriptor instead.
 func (*Telemetry) Descriptor() ([]byte, []int) {
-	return file_infracost_parser_event_event_proto_rawDescGZIP(), []int{15}
+	return file_infracost_parser_event_event_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *Telemetry) GetSentryDsn() string {
@@ -1611,7 +1683,7 @@ type Langfuse struct {
 
 func (x *Langfuse) Reset() {
 	*x = Langfuse{}
-	mi := &file_infracost_parser_event_event_proto_msgTypes[16]
+	mi := &file_infracost_parser_event_event_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1623,7 +1695,7 @@ func (x *Langfuse) String() string {
 func (*Langfuse) ProtoMessage() {}
 
 func (x *Langfuse) ProtoReflect() protoreflect.Message {
-	mi := &file_infracost_parser_event_event_proto_msgTypes[16]
+	mi := &file_infracost_parser_event_event_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1636,7 +1708,7 @@ func (x *Langfuse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Langfuse.ProtoReflect.Descriptor instead.
 func (*Langfuse) Descriptor() ([]byte, []int) {
-	return file_infracost_parser_event_event_proto_rawDescGZIP(), []int{16}
+	return file_infracost_parser_event_event_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *Langfuse) GetBaseUrl() string {
@@ -1703,7 +1775,7 @@ const file_infracost_parser_event_event_proto_rawDesc = "" +
 	"\rDecryptionKey\x12#\n" +
 	"\rencrypted_dek\x18\x01 \x01(\tR\fencryptedDek\"&\n" +
 	"\x06Secret\x12\x1c\n" +
-	"\tencrypted\x18\x01 \x01(\tR\tencrypted\"\x9c\x04\n" +
+	"\tencrypted\x18\x01 \x01(\tR\tencrypted\"\x82\x05\n" +
 	"\x03VCS\x124\n" +
 	"\x04type\x18\x01 \x01(\x0e2 .infracost.parser.event.VCS.TypeR\x04type\x12(\n" +
 	"\x10source_raw_event\x18\x02 \x01(\tR\x0esourceRawEvent\x12X\n" +
@@ -1713,14 +1785,16 @@ const file_infracost_parser_event_event_proto_rawDesc = "" +
 	"\x14pullrequest_check_id\x18\x05 \x01(\tR\x12pullrequestCheckId\x12,\n" +
 	"\x12reuse_cloned_repos\x18\x06 \x01(\bR\x10reuseClonedRepos\x12$\n" +
 	"\x0eclone_base_dir\x18\a \x01(\tR\fcloneBaseDir\x12N\n" +
-	"\x0fgit_credentials\x18\b \x03(\v2%.infracost.parser.event.GitCredentialR\x0egitCredentials\"@\n" +
+	"\x0fgit_credentials\x18\b \x03(\v2%.infracost.parser.event.GitCredentialR\x0egitCredentials\x12O\n" +
+	"\x0fbitbucket_cloud\x18\t \x01(\v2&.infracost.parser.event.BitbucketCloudR\x0ebitbucketCloud\"U\n" +
 	"\x04Type\x12\x0f\n" +
 	"\vUNSPECIFIED\x10\x00\x12\n" +
 	"\n" +
 	"\x06GITLAB\x10\x01\x12\n" +
 	"\n" +
 	"\x06GITHUB\x10\x02\x12\x0f\n" +
-	"\vAZURE_REPOS\x10\x03\"\x8f\x01\n" +
+	"\vAZURE_REPOS\x10\x03\x12\x13\n" +
+	"\x0fBITBUCKET_CLOUD\x10\x04\"\x8f\x01\n" +
 	"\rGitCredential\x12\x14\n" +
 	"\x05scope\x18\x01 \x01(\tR\x05scope\x122\n" +
 	"\x04user\x18\x02 \x01(\v2\x1e.infracost.parser.event.SecretR\x04user\x124\n" +
@@ -1751,7 +1825,12 @@ const file_infracost_parser_event_event_proto_rawDesc = "" +
 	"\n" +
 	"AzureRepos\x12A\n" +
 	"\faccess_token\x18\x01 \x01(\v2\x1e.infracost.parser.event.SecretR\vaccessToken\x12\x19\n" +
-	"\bbase_url\x18\x02 \x01(\tR\abaseUrl\"\x9d\x06\n" +
+	"\bbase_url\x18\x02 \x01(\tR\abaseUrl\"\xa4\x01\n" +
+	"\x0eBitbucketCloud\x12A\n" +
+	"\faccess_token\x18\x01 \x01(\v2\x1e.infracost.parser.event.SecretR\vaccessToken\x12 \n" +
+	"\fapi_base_url\x18\x02 \x01(\tR\n" +
+	"apiBaseUrl\x12-\n" +
+	"\x12governance_enabled\x18\x03 \x01(\bR\x11governanceEnabled\"\x9d\x06\n" +
 	"\fFeatureFlags\x12.\n" +
 	"\x13enable_cisco_stacks\x18\x03 \x01(\bR\x11enableCiscoStacks\x12A\n" +
 	"\x1denable_client_side_guardrails\x18\x04 \x01(\bR\x1aenableClientSideGuardrails\x12=\n" +
@@ -1842,7 +1921,7 @@ func file_infracost_parser_event_event_proto_rawDescGZIP() []byte {
 }
 
 var file_infracost_parser_event_event_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_infracost_parser_event_event_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
+var file_infracost_parser_event_event_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_infracost_parser_event_event_proto_goTypes = []any{
 	(Event_Type)(0),               // 0: infracost.parser.event.Event.Type
 	(Environment_Type)(0),         // 1: infracost.parser.event.Environment.Type
@@ -1858,15 +1937,16 @@ var file_infracost_parser_event_event_proto_goTypes = []any{
 	(*Cache)(nil),                 // 11: infracost.parser.event.Cache
 	(*GitHubApplication)(nil),     // 12: infracost.parser.event.GitHubApplication
 	(*AzureRepos)(nil),            // 13: infracost.parser.event.AzureRepos
-	(*FeatureFlags)(nil),          // 14: infracost.parser.event.FeatureFlags
-	(*JobBehavior)(nil),           // 15: infracost.parser.event.JobBehavior
-	(*JobConfiguration)(nil),      // 16: infracost.parser.event.JobConfiguration
-	(*InfracostServices)(nil),     // 17: infracost.parser.event.InfracostServices
-	(*Telemetry)(nil),             // 18: infracost.parser.event.Telemetry
-	(*Langfuse)(nil),              // 19: infracost.parser.event.Langfuse
-	(*RunParameters)(nil),         // 20: infracost.parser.event.RunParameters
-	(*timestamppb.Timestamp)(nil), // 21: google.protobuf.Timestamp
-	(*durationpb.Duration)(nil),   // 22: google.protobuf.Duration
+	(*BitbucketCloud)(nil),        // 14: infracost.parser.event.BitbucketCloud
+	(*FeatureFlags)(nil),          // 15: infracost.parser.event.FeatureFlags
+	(*JobBehavior)(nil),           // 16: infracost.parser.event.JobBehavior
+	(*JobConfiguration)(nil),      // 17: infracost.parser.event.JobConfiguration
+	(*InfracostServices)(nil),     // 18: infracost.parser.event.InfracostServices
+	(*Telemetry)(nil),             // 19: infracost.parser.event.Telemetry
+	(*Langfuse)(nil),              // 20: infracost.parser.event.Langfuse
+	(*RunParameters)(nil),         // 21: infracost.parser.event.RunParameters
+	(*timestamppb.Timestamp)(nil), // 22: google.protobuf.Timestamp
+	(*durationpb.Duration)(nil),   // 23: google.protobuf.Duration
 }
 var file_infracost_parser_event_event_proto_depIdxs = []int32{
 	0,  // 0: infracost.parser.event.Event.type:type_name -> infracost.parser.event.Event.Type
@@ -1874,36 +1954,38 @@ var file_infracost_parser_event_event_proto_depIdxs = []int32{
 	4,  // 2: infracost.parser.event.Event.environment:type_name -> infracost.parser.event.Environment
 	10, // 3: infracost.parser.event.Event.aws_config:type_name -> infracost.parser.event.AWSConfig
 	7,  // 4: infracost.parser.event.Event.vcs:type_name -> infracost.parser.event.VCS
-	15, // 5: infracost.parser.event.Event.job_behavior:type_name -> infracost.parser.event.JobBehavior
-	16, // 6: infracost.parser.event.Event.job_configuration:type_name -> infracost.parser.event.JobConfiguration
-	17, // 7: infracost.parser.event.Event.services:type_name -> infracost.parser.event.InfracostServices
-	18, // 8: infracost.parser.event.Event.telemetry:type_name -> infracost.parser.event.Telemetry
+	16, // 5: infracost.parser.event.Event.job_behavior:type_name -> infracost.parser.event.JobBehavior
+	17, // 6: infracost.parser.event.Event.job_configuration:type_name -> infracost.parser.event.JobConfiguration
+	18, // 7: infracost.parser.event.Event.services:type_name -> infracost.parser.event.InfracostServices
+	19, // 8: infracost.parser.event.Event.telemetry:type_name -> infracost.parser.event.Telemetry
 	5,  // 9: infracost.parser.event.Event.decryption_key:type_name -> infracost.parser.event.DecryptionKey
-	20, // 10: infracost.parser.event.Event.run_parameters:type_name -> infracost.parser.event.RunParameters
+	21, // 10: infracost.parser.event.Event.run_parameters:type_name -> infracost.parser.event.RunParameters
 	1,  // 11: infracost.parser.event.Environment.type:type_name -> infracost.parser.event.Environment.Type
 	2,  // 12: infracost.parser.event.VCS.type:type_name -> infracost.parser.event.VCS.Type
 	12, // 13: infracost.parser.event.VCS.github_application:type_name -> infracost.parser.event.GitHubApplication
 	13, // 14: infracost.parser.event.VCS.azure_repos:type_name -> infracost.parser.event.AzureRepos
 	8,  // 15: infracost.parser.event.VCS.git_credentials:type_name -> infracost.parser.event.GitCredential
-	6,  // 16: infracost.parser.event.GitCredential.user:type_name -> infracost.parser.event.Secret
-	6,  // 17: infracost.parser.event.GitCredential.token:type_name -> infracost.parser.event.Secret
-	21, // 18: infracost.parser.event.Metadata.timestamp_received:type_name -> google.protobuf.Timestamp
-	21, // 19: infracost.parser.event.Metadata.timestamp_created:type_name -> google.protobuf.Timestamp
-	21, // 20: infracost.parser.event.Metadata.timestamp_queued:type_name -> google.protobuf.Timestamp
-	6,  // 21: infracost.parser.event.GitHubApplication.access_token:type_name -> infracost.parser.event.Secret
-	6,  // 22: infracost.parser.event.AzureRepos.access_token:type_name -> infracost.parser.event.Secret
-	14, // 23: infracost.parser.event.JobBehavior.feature_flags:type_name -> infracost.parser.event.FeatureFlags
-	22, // 24: infracost.parser.event.JobConfiguration.max_wait_vcs_api:type_name -> google.protobuf.Duration
-	11, // 25: infracost.parser.event.JobConfiguration.cache:type_name -> infracost.parser.event.Cache
-	6,  // 26: infracost.parser.event.InfracostServices.auth_token:type_name -> infracost.parser.event.Secret
-	22, // 27: infracost.parser.event.InfracostServices.api_client_timeout:type_name -> google.protobuf.Duration
-	19, // 28: infracost.parser.event.Telemetry.langfuse:type_name -> infracost.parser.event.Langfuse
-	6,  // 29: infracost.parser.event.Langfuse.private_key:type_name -> infracost.parser.event.Secret
-	30, // [30:30] is the sub-list for method output_type
-	30, // [30:30] is the sub-list for method input_type
-	30, // [30:30] is the sub-list for extension type_name
-	30, // [30:30] is the sub-list for extension extendee
-	0,  // [0:30] is the sub-list for field type_name
+	14, // 16: infracost.parser.event.VCS.bitbucket_cloud:type_name -> infracost.parser.event.BitbucketCloud
+	6,  // 17: infracost.parser.event.GitCredential.user:type_name -> infracost.parser.event.Secret
+	6,  // 18: infracost.parser.event.GitCredential.token:type_name -> infracost.parser.event.Secret
+	22, // 19: infracost.parser.event.Metadata.timestamp_received:type_name -> google.protobuf.Timestamp
+	22, // 20: infracost.parser.event.Metadata.timestamp_created:type_name -> google.protobuf.Timestamp
+	22, // 21: infracost.parser.event.Metadata.timestamp_queued:type_name -> google.protobuf.Timestamp
+	6,  // 22: infracost.parser.event.GitHubApplication.access_token:type_name -> infracost.parser.event.Secret
+	6,  // 23: infracost.parser.event.AzureRepos.access_token:type_name -> infracost.parser.event.Secret
+	6,  // 24: infracost.parser.event.BitbucketCloud.access_token:type_name -> infracost.parser.event.Secret
+	15, // 25: infracost.parser.event.JobBehavior.feature_flags:type_name -> infracost.parser.event.FeatureFlags
+	23, // 26: infracost.parser.event.JobConfiguration.max_wait_vcs_api:type_name -> google.protobuf.Duration
+	11, // 27: infracost.parser.event.JobConfiguration.cache:type_name -> infracost.parser.event.Cache
+	6,  // 28: infracost.parser.event.InfracostServices.auth_token:type_name -> infracost.parser.event.Secret
+	23, // 29: infracost.parser.event.InfracostServices.api_client_timeout:type_name -> google.protobuf.Duration
+	20, // 30: infracost.parser.event.Telemetry.langfuse:type_name -> infracost.parser.event.Langfuse
+	6,  // 31: infracost.parser.event.Langfuse.private_key:type_name -> infracost.parser.event.Secret
+	32, // [32:32] is the sub-list for method output_type
+	32, // [32:32] is the sub-list for method input_type
+	32, // [32:32] is the sub-list for extension type_name
+	32, // [32:32] is the sub-list for extension extendee
+	0,  // [0:32] is the sub-list for field type_name
 }
 
 func init() { file_infracost_parser_event_event_proto_init() }
@@ -1918,7 +2000,7 @@ func file_infracost_parser_event_event_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_infracost_parser_event_event_proto_rawDesc), len(file_infracost_parser_event_event_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   17,
+			NumMessages:   18,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

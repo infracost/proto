@@ -285,6 +285,11 @@ export declare type VCS = Message<"infracost.parser.event.VCS"> & {
    * @generated from field: repeated infracost.parser.event.GitCredential git_credentials = 8;
    */
   gitCredentials: GitCredential[];
+
+  /**
+   * @generated from field: infracost.parser.event.BitbucketCloud bitbucket_cloud = 9;
+   */
+  bitbucketCloud?: BitbucketCloud;
 };
 
 /**
@@ -316,6 +321,11 @@ export enum VCS_Type {
    * @generated from enum value: AZURE_REPOS = 3;
    */
   AZURE_REPOS = 3,
+
+  /**
+   * @generated from enum value: BITBUCKET_CLOUD = 4;
+   */
+  BITBUCKET_CLOUD = 4,
 }
 
 /**
@@ -511,6 +521,34 @@ export declare type AzureRepos = Message<"infracost.parser.event.AzureRepos"> & 
  * Use `create(AzureReposSchema)` to create a new message.
  */
 export declare const AzureReposSchema: GenMessage<AzureRepos>;
+
+/**
+ * @generated from message infracost.parser.event.BitbucketCloud
+ */
+export declare type BitbucketCloud = Message<"infracost.parser.event.BitbucketCloud"> & {
+  /**
+   * @generated from field: infracost.parser.event.Secret access_token = 1;
+   */
+  accessToken?: Secret;
+
+  /**
+   * @generated from field: string api_base_url = 2;
+   */
+  apiBaseUrl: string;
+
+  /**
+   * False until the dashboard confirms this organization can use PR governance.
+   *
+   * @generated from field: bool governance_enabled = 3;
+   */
+  governanceEnabled: boolean;
+};
+
+/**
+ * Describes the message infracost.parser.event.BitbucketCloud.
+ * Use `create(BitbucketCloudSchema)` to create a new message.
+ */
+export declare const BitbucketCloudSchema: GenMessage<BitbucketCloud>;
 
 /**
  * @generated from message infracost.parser.event.FeatureFlags
